@@ -1,5 +1,7 @@
 # React Task Manager
-### Deployed at https://gamein3x.github.io/react-task-manager/
+### Deployed at https://gamein3x.github.io/ex-react-task-manager/
+
+This 3-day project was an exercise in advanced React skills.
 
 ### Consegna
 #### Repo: ex-react-task-manager
