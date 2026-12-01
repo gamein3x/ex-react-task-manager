@@ -18,7 +18,7 @@ export default function ToDoList() {
     }, [tasks]);
 
     if (sortedTasks.length === 0) {
-        return <p>Nessuna task da fare</p>
+        return <p>Tutte le task completate</p>
     }
 
     return <table>

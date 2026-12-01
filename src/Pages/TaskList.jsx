@@ -1,7 +1,20 @@
 import { Link } from "react-router-dom"
 import { useGlobalContext } from "../context/GlobalContext.jsx";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import TaskRow from "../components/TaskRow.jsx";
+
+
+// Funzione di debounce
+
+function debounce(callback, delay) {
+    let timer;
+    return (value) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            callback(value);
+        }, delay)
+    }
+}
 
 export default function TaskList() {
 
@@ -9,8 +22,11 @@ export default function TaskList() {
 
     const [sortBy, setSortBy] = useState("createdAt");
     const [sortOrder, setSortOrder] = useState(1);
+    const [searchQueary, setSearchQueary] = useState("");
 
-    const sortIcon = sortOrder === 1 ? "v" : "^";
+    const debounceSearch = useCallback(debounce(setSearchQueary, 500), []);
+
+    const sortIcon = sortOrder === 1 ? "↓" : "↑";
 
     const handleSort = (field) => {
         if (sortBy === field) {
@@ -22,7 +38,9 @@ export default function TaskList() {
     };
 
     const sortedTask = useMemo(() => {
-        return [...tasks].sort((a, b) => {
+        return [...tasks]
+        .filter(t => t.title.toLowerCase().includes(searchQueary.toLowerCase()))
+        .sort((a, b) => {
             let comparison;
 
             if(sortBy === "title") {
@@ -42,17 +60,22 @@ export default function TaskList() {
         })
         
         
-    }, [tasks, sortBy, sortOrder]);
+    }, [tasks, sortBy, sortOrder, searchQueary]);
 
     return <>
         <h1>TaskList Page</h1>
 
+        <input type="text" 
+        placeholder="Cerca una task" 
+        onChange={e => debounceSearch(e.target.value)}
+        />
+
         <table>
             <thead>
                 <tr>
-                    <th onClick={() => handleSort("title")}>{sortBy === "title" && sortIcon}Nome</th>
-                    <th onClick={() => handleSort("status")}>{sortBy === "status" && sortIcon}Status</th>
-                    <th onClick={() => handleSort("createdAt")}>{sortBy === "createdAt" && sortIcon}Data di creazione</th>
+                    <th className="thead-name" onClick={() => handleSort("title")}>Nome<span className="sort-arrow">{sortBy === "title" && sortIcon}</span></th>
+                    <th className="table-head" onClick={() => handleSort("status")}>Status<span className="sort-arrow">{sortBy === "status" && sortIcon}</span></th>
+                    <th className="table-head" onClick={() => handleSort("createdAt")}>Data di creazione<span className="sort-arrow">{sortBy === "createdAt" && sortIcon}</span></th>
                 </tr>
             </thead>
             <tbody>

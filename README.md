@@ -1,3 +1,6 @@
+# React Task Manager
+### Deployed at https://gamein3x.github.io/react-task-manager/
+
 ### Consegna
 #### Repo: ex-react-task-manager
 
@@ -322,3 +325,11 @@ Implementare useReducer per gestire lo stato dei task
 Sostituire useState con useReducer in useTasks.js.
 Creare un tasksReducer.js per gestire le azioni (LOAD_TASKS, ADD_TASK, REMOVE_TASK, UPDATE_TASK, REMOVE_MULTIPLE_TASKS).
 Modificare tutte le funzioni (addTask, removeTask, updateTask, removeMultipleTasks) e il fetch iniziale per aggiornare lo stato attraverso il reducer.
+
+### Deploy su GitHub Pages
+
+Ogni push su `main` pubblica il sito su https://gamein3x.github.io/ex-react-task-manager/ tramite `.github/workflows/deploy.yml`.
+
+- Configurazione iniziale (una sola volta): **Settings > Pages > Source: GitHub Actions**.
+- In produzione `VITE_API_URL` è vuota (`.env.production`), quindi le task sono salvate nel `localStorage` del browser. In locale si continua a usare il backend indicato in `.env`.
+- Se il repository cambia nome, aggiornare `base` in `vite.config.js`.

@@ -161,9 +161,24 @@ td {
 }
 
 thead th {
+  position: relative;
   color: #ffffff;
   background-color: var(--accent);
   font-weight: 600;
+}
+
+.thead-name {
+  width: 60%;
+}
+
+.table-head {
+  width: 20%;
+}
+
+.sort-arrow {
+  position: absolute;
+  top: 35%;
+  right: 10px;
 }
 
 tbody th {
@@ -344,4 +359,3 @@ form button {
     transition: none !important;
   }
 }
-

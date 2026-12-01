@@ -1,12 +1,17 @@
 import { useState, useEffect } from "react";
+import * as localTasks from "../api/localTasks";
+
 const { VITE_API_URL } = import.meta.env;
 
 export default function useTasks() {
     const [tasks, setTasks] = useState([]);
 
     useEffect(() => {
-        fetch(`${VITE_API_URL}/tasks`)
-            .then(res => res.json())
+        const request = VITE_API_URL
+            ? fetch(`${VITE_API_URL}/tasks`).then(res => res.json())
+            : localTasks.getTasks();
+
+        request
             .then(data => {
                 console.log("Tasks:", data);
                 setTasks(data);
@@ -15,6 +20,12 @@ export default function useTasks() {
     }, []);
 
     const addTask = async newTask => {
+        if (!VITE_API_URL) {
+            const task = await localTasks.addTask(newTask);
+            setTasks(prev => [...prev, task]);
+            return;
+        }
+
         const response = await fetch(`${VITE_API_URL}/tasks`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
@@ -30,6 +41,12 @@ export default function useTasks() {
     };
 
     const removeTask = async taskId => {
+        if (!VITE_API_URL) {
+            await localTasks.removeTask(taskId);
+            setTasks(prev => prev.filter(t => t.id !== taskId));
+            return;
+        }
+
         const response = await fetch(`${VITE_API_URL}/tasks/${taskId}`, {
             method: "DELETE"
         })
@@ -41,6 +58,12 @@ export default function useTasks() {
     };
 
     const updateTask = async updatedTask => {
+        if (!VITE_API_URL) {
+            const task = await localTasks.updateTask(updatedTask);
+            setTasks(prev => prev.map(oldTask => oldTask.id === task.id ? task : oldTask));
+            return;
+        }
+
         const response = await fetch(`${VITE_API_URL}/tasks/${updatedTask.id}`, {
             method: "PUT",
             headers: {"Content-Type": "application/json"},
